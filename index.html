@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Surprise!</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to right, #a2caff, #4a90e2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        text-align: center;
+    }
+    .card, .surprise {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        max-width: 400px;
+        width: 90%;
+        transition: transform 0.5s ease;
+        position: relative;
+        z-index: 10;
+    }
+    h1 {
+        color: #004aad;
+        font-size: 2em;
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); color: #004aad; }
+        50% { transform: scale(1.1); color: #00cfff; }
+    }
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background-color: #0073e6;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    button:hover {
+        background-color: #00aaff;
+    }
+    .hidden {
+        display: none;
+    }
+    .cheque {
+        background: #e0f7fa;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    .confetti-piece {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        top: 0;
+        opacity: 0.8;
+        z-index: 5;
+        animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        height: 70px;
+        background-color: red;
+        border-radius: 50%;
+        animation: floatUp 5s ease-in-out infinite;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) }
+        50% { transform: translateY(-300px) }
+        100% { transform: translateY(0) }
+    }
+    .slideshow img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin: 10px 0;
+        display: none;
+    }
+    .proudMessage {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #003366;
+    text-align: left;
+    opacity: 0;
+    animation: fadeIn 2.5s ease forwards, glow 3s ease-in-out infinite alternate;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #80d4ff, 0 0 10px #80d4ff; }
+    100% { text-shadow: 0 0 15px #4da6ff, 0 0 30px #4da6ff; }
+}
+
+/* ✨ Sparkle effect */
+.proudMessage::before, .proudMessage::after {
+    content: '✨';
+    position: absolute;
+    font-size: 22px;
+    animation: sparkle 4s linear infinite;
+    opacity: 0.7;
+}
+
+.proudMessage::before {
+    top: -10px;
+    left: 10%;
+    animation-delay: 0.5s;
+}
+
+.proudMessage::after {
+    bottom: -10px;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    100% { opacity: 0; transform: scale(0) rotate(360deg); }
+}
+.finalNote {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    line-height: 1.8;
+    font-size: 17px;
+    color: #002244;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeIn 2.5s ease forwards;
+}
+
+#finalMessage h2 {
+    color: #004aad;
+    text-shadow: 0 0 10px #99d9ff, 0 0 20px #66c2ff;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+/* 📱 Mobile responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        height: auto;
+        flex-direction: column;
+    }
+    .card, .surprise {
+        width: 100%;
+        max-width: 90%;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.6em;
+    }
+    h2 {
+        font-size: 1.3em;
+    }
+    p {
+        font-size: 15px;
+    }
+    button {
+        font-size: 14px;
+        padding: 10px 18px;
+    }
+    .cheque {
+        font-size: 14px;
+    }
+    .finalNote {
+        font-size: 15px;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1> Happy Birthday BigHead! </h1>
+    <p>Click the button below for your surprises!</p>
+    <button onclick="nextSurprise()">Click Me</button>
+</div>
+
+<div class="surprise hidden" id="surprise1">
+    <h2>First Surprise! PS-Slideshow, relax and enjoy the slides!</h2>
+    <p id="funnyWish" style="font-size:18px; min-height:50px;"></p>
+    <button onclick="nextSurprise()">Next Surprise</button>
+</div>
+
+<div class="surprise hidden" id="surprise2">
+    <h2>Second Surprise! </h2>
+    <div class="cheque">
+        <h3>FAKE CHEQUE</h3>
+        <p>Pay to:  My BigHead</p>
+        <p>Amount: 100,000,000</p>
+        <p>Memo: Enjoy yourself! Don't give anyone ooh.</p>
+    </div>
+    <p>When I make real money, I’ll surprise you for real! In sha Allah!</p>
+    <button onclick="nextSurprise()">Next Surprise</button>
+</div>
+
+<div class="surprise hidden" id="surprise3">
+    <h2>Third Surprise!</h2>
+    <div class="proudMessage">
+        <p>BigHead  you know I don’t say this enough, but I’m genuinely <strong>so proud of you</strong>.</p>
+        <p>Watching how far you’ve come  the little wins, the big moments, the effort you put in even when things get tough, it makes my heart full. You might not notice it, but I see your growth every single day, and it inspires me more than you know.</p>
+        <p>You’ve stayed strong, kind, and determined no matter what life threw your way. That’s something special, something I’ll always admire about you 💫.</p>
+        <p>I’m proud of the person you are, and the one you’re still becoming. You deserve every good thing coming your way, BigHead, and I’ll always be in your corner, cheering the loudest </p>
+        <p>I don'nt know what life has installed for the both of us and you know sometimes i also act out of place but believe me i will forever be cheering for you. Keep shining. Keep chasing your dreams. I believe in you always. </p>
+    </div>
+    <button onclick="nextSurprise()">Next Surprise</button>
+</div>
+
+<div class="surprise hidden" id="surprise4">
+    <h2>Fourth Surprise!</h2>
+    <div class="slideshow">
+        <div class="slideshow">
+    <img src="IMG-20251031-WA0003.jpg" alt="Memory 1" data-caption=" Remember this day? You couldn’t stop making me laugh!">
+    <img src="IMG-20251031-WA0005.jpg" alt="Memory 2" data-caption=" My favorite smile, even though it’s hidden behind that big head">
+    <img src="IMG-20251031-WA0002.jpg" alt="Memory 3" data-caption=" One of our best memories, try and be smiling atleast. ">
+    <img src="IMG-20251031-WA0004.jpg" alt="Memory 5" data-caption=" No matter what, you’ll always be my person. That's my favorite picture tho ">
+</div>
+<p id="photoCaption" style="font-style: italic; margin-top:10px; color:#004aad;"></p>
+
+    </div>
+    <p>I don't have much picture of us together but hoping to have much soon. Wait till the last slide i have one hidden messesage! </p>
+    <button onclick="restart()">Start Over</button>
+</div>
+<div class="surprise hidden" id="finalMessage">
+    <h2> The Final Surprise </h2>
+    <div class="finalNote">
+        <p>And that’s it, BigHead </p>
+        <p>I just wanted to remind you how loved, valued, and special you are.</p>
+        <p>Every little thing about you from your stubbornness,to your laughter,and down to your drive makes you you, and I’m so grateful to have met someone like you!</p>
+        <p>Happy Birthday again, my favorite person. I hope this made your day brighter </p>
+        <p>I honestly enjoy making this for you, it was keeping me so busy cause i have to get it right before Sunday. I laughed alot while making this and i imagined your face when you see this at exactly 12am. I know i'm being a little bit extra but hmm i will surely d anything to see you smile widely</p>
+         <p>Yoo! It took me days to finish this so better love it ooh.</p>
+        <p style="text-align:center; font-weight:bold; font-size:18px; margin-top:15px;">Love always,  
+        <span style="color:#0073e6;">Your Weirdo and Fav Homegirl - Habibah</span></p>
+    </div>
+    <button onclick="restart()"> Replay the Magic</button>
+</div>
+
+
+<script>
+const funnyWishes = [
+  " Happy Birthday my BigHead! You’re still as stubborn as ever, but I still  you sha",
+  " You’re my favorite headache and my best person happy birthday, troublemaker!",
+  " Wishing the most annoying yet most amazing person a happy birthday!",
+  " I would write you a long message, but your BigHead might explode from pride ",
+  " You make my days brighter, even with that stubborn face!",
+  " I hope today brings you all the joy (and food) you deserve, BigHead!",
+  " You drive me crazy, but I wouldn’t trade you for anyone else. Happy birthday, my person ",
+  " I wanted to buy you something nice, but I remembered your head already takes all the space ",
+  " Another year of you being my favorite distraction — I’m so proud of you BigHead ",
+  " May your day be filled with love, laughter, and me teasing you as usual ",
+  "The only person that makes me run mad and smile at the same time. Happy birthday, BigHead! ",
+  "I will really wish you choose me over your pride one day. Happy birthday! ",
+  " You’re my favorite kind of chaos. Happy birthday, SALIM!" ,
+  "Salim Olamilekan Hamza, my very own BigHead, happy birthday! "
+  
+];
+
+
+let surpriseStep = 0;
+let wishIndex = 0;
+let wishInterval;
+let slideIndex = 0;
+let slideInterval;
+
+
+function nextSurprise() {
+    const card = document.getElementById('card');
+    const s1 = document.getElementById('surprise1');
+    const s2 = document.getElementById('surprise2');
+    const s3 = document.getElementById('surprise3');
+    const s4 = document.getElementById('surprise4');
+    const finalMessage = document.getElementById('finalMessage');
+
+    if (surpriseStep === 0) {
+        card.classList.add('hidden');
+        s1.classList.remove('hidden');
+        startWishesSlideshow();
+        startConfetti();
+        createBalloons();
+    } else if (surpriseStep === 1) {
+        s1.classList.add('hidden');
+        stopWishesSlideshow();
+        s2.classList.remove('hidden');
+    } else if (surpriseStep === 2) {
+        s2.classList.add('hidden');
+        s3.classList.remove('hidden');
+    } else if (surpriseStep === 3) {
+        s3.classList.add('hidden');
+        s4.classList.remove('hidden');
+        startSlideshow();
+    } else if (surpriseStep === 4) {
+        s4.classList.add('hidden');
+        stopSlideshow();
+        finalMessage.classList.remove('hidden');
+        removeConfetti();
+        removeBalloons();
+    }
+    surpriseStep++;
+}
+
+
+function restart() {
+    document.getElementById('card').classList.remove('hidden');
+    document.getElementById('surprise1').classList.add('hidden');
+    document.getElementById('surprise2').classList.add('hidden');
+    document.getElementById('surprise3').classList.add('hidden');
+    document.getElementById('surprise4').classList.add('hidden');
+    document.getElementById('finalMessage').classList.add('hidden'); 
+
+    surpriseStep = 0;
+    removeConfetti();
+    removeBalloons();
+    stopWishesSlideshow();
+    stopSlideshow();
+}
+
+
+function startWishesSlideshow() {
+    const wishElement = document.getElementById('funnyWish');
+    wishElement.innerText = funnyWishes[wishIndex];
+    wishInterval = setInterval(() => {
+        wishIndex = (wishIndex + 1) % funnyWishes.length;
+        wishElement.style.opacity = 0;
+        setTimeout(() => {
+            wishElement.innerText = funnyWishes[wishIndex];
+            wishElement.style.opacity = 1;
+        }, 400);
+    }, 2500);
+}
+
+function stopWishesSlideshow() {
+    clearInterval(wishInterval);
+}
+
+function startConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        const colors = ['#0073e6', '#00cfff', '#ffffff'];
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(confetti);
+    }
+}
+
+function removeConfetti() {
+    document.querySelectorAll('.confetti-piece').forEach(e => e.remove());
+}
+
+function createBalloons() {
+    const colors = ['#0073e6', '#00cfff', '#ffffff', '#4da6ff'];
+    for (let i = 0; i < 10; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(balloon);
+    }
+}
+
+function removeBalloons() {
+    document.querySelectorAll('.balloon').forEach(e => e.remove());
+}
+
+function startSlideshow() {
+    const slides = document.querySelectorAll('.slideshow img');
+    const caption = document.getElementById('photoCaption');
+    slideIndex = 0;
+    slides.forEach(s => s.style.display = 'none');
+    slides[slideIndex].style.display = 'block';
+    caption.innerText = slides[slideIndex].getAttribute('data-caption');
+    slideInterval = setInterval(() => {
+        slides[slideIndex].style.display = 'none';
+        slideIndex = (slideIndex + 1) % slides.length;
+        slides[slideIndex].style.display = 'block';
+        caption.innerText = slides[slideIndex].getAttribute('data-caption');
+    }, 3000);
+}
+function stopSlideshow() {
+    clearInterval(slideInterval);
+}
+
+function showFinalMessage() {
+    const s4 = document.getElementById('surprise4');
+    const finalMessage = document.getElementById('finalMessage');
+    s4.classList.add('hidden');
+    finalMessage.classList.remove('hidden');
+    removeConfetti();
+    removeBalloons();
+}
+
+function startSlideshow() {
+    const slides = document.querySelectorAll('.slideshow img');
+    const caption = document.getElementById('photoCaption');
+    slideIndex = 0;
+    slides.forEach(s => s.style.display = 'none');
+    slides[slideIndex].style.display = 'block';
+    caption.innerText = slides[slideIndex].getAttribute('data-caption');
+
+    slideInterval = setInterval(() => {
+        slides[slideIndex].style.display = 'none';
+        slideIndex++;
+        if (slideIndex >= slides.length) {
+            clearInterval(slideInterval);
+            showFinalMessage(); 
+            return;
+        }
+        slides[slideIndex].style.display = 'block';
+        caption.innerText = slides[slideIndex].getAttribute('data-caption');
+    }, 3000);
+}
+
+
+</script>
+
+</body>
+</html>
